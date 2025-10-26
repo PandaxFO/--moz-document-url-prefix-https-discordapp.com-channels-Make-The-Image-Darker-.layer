@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Cloner - Duplicate and Process Videos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Video Cloner</h1>
+            <p>Upload, duplicate, and process your videos</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <div class="upload-icon">📹</div>
+                    <h3>Drop your video here or click to browse</h3>
+                    <p>Supports MP4, WebM, AVI, MOV files</p>
+                    <input type="file" id="videoInput" accept="video/*" hidden>
+                    <button class="upload-btn" onclick="document.getElementById('videoInput').click()">
+                        Choose Video File
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-section" id="videoSection" style="display: none;">
+            <div class="video-container">
+                <h3>Original Video</h3>
+                <video id="originalVideo" controls>
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-info" id="originalInfo"></div>
+            </div>
+
+            <div class="controls-section">
+                <h3>Cloning Options</h3>
+                <div class="control-group">
+                    <label for="cloneCount">Number of Clones:</label>
+                    <input type="number" id="cloneCount" min="1" max="10" value="1">
+                </div>
+                
+                <div class="control-group">
+                    <label>Clone Type:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="cloneType" value="exact" checked> Exact Copy</label>
+                        <label><input type="radio" name="cloneType" value="reversed"> Reversed</label>
+                        <label><input type="radio" name="cloneType" value="mirrored"> Mirrored</label>
+                        <label><input type="radio" name="cloneType" value="grayscale"> Grayscale</label>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="playbackSpeed">Playback Speed:</label>
+                    <select id="playbackSpeed">
+                        <option value="0.25">0.25x</option>
+                        <option value="0.5">0.5x</option>
+                        <option value="1" selected>1x (Normal)</option>
+                        <option value="1.25">1.25x</option>
+                        <option value="1.5">1.5x</option>
+                        <option value="2">2x</option>
+                    </select>
+                </div>
+
+                <button class="clone-btn" id="cloneBtn">Clone Video</button>
+                <button class="download-btn" id="downloadBtn" style="display: none;">Download All Clones</button>
+            </div>
+        </div>
+
+        <div class="clones-section" id="clonesSection" style="display: none;">
+            <h3>Video Clones</h3>
+            <div class="clones-grid" id="clonesGrid"></div>
+        </div>
+
+        <div class="progress-section" id="progressSection" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">Processing...</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
